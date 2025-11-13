@@ -1,0 +1,25 @@
+# Python bytecode files
+*.pyc
+*.pyo
+__pycache__/
+
+# Virtual Environment (if you're using it)
+venv/
+env/
+*.env
+
+# Flask instance folder (if used)
+instance/
+
+# VSCode settings
+
+# PyCharm settings
+.idea/
+
+# Log files
+*.log
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# System files

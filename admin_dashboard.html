@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-5">
+        <div class="col-md-8">
+            <h1 class="display-4 fw-bold text-success">
+                <i class="fas fa-cogs"></i> Admin Dashboard
+            </h1>
+            <p class="text-muted">Welcome, {{ current_user.full_name or current_user.username }}. Manage your platform from here.</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-5">
+        <!-- Total Users Card -->
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="card border-0 shadow-sm h-100 bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase fw-bold opacity-75">Total Users</h6>
+                            <h2 class="fw-bold">{{ total_users }}</h2>
+                        </div>
+                        <div class="fs-1 opacity-25">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top border-white border-opacity-25">
+                    <small>Registered platform users</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Products Card -->
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="card border-0 shadow-sm h-100 bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase fw-bold opacity-75">Total Products</h6>
+                            <h2 class="fw-bold">{{ total_products }}</h2>
+                        </div>
+                        <div class="fs-1 opacity-25">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top border-white border-opacity-25">
+                    <a href="{{ url_for('admin.manage_products') }}" class="text-white text-decoration-none">
+                        <small>Manage products →</small>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Consultants Card -->
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="card border-0 shadow-sm h-100 bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase fw-bold opacity-75">Total Consultants</h6>
+                            <h2 class="fw-bold">{{ total_consultants }}</h2>
+                        </div>
+                        <div class="fs-1 opacity-25">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top border-white border-opacity-25">
+                    <a href="{{ url_for('admin.manage_consultants') }}" class="text-white text-decoration-none">
+                        <small>Manage consultants →</small>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Management Sections -->
+    <div class="row mb-5">
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-success text-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-shopping-bag"></i> Product Management
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Control all products in the marketplace. Add, edit, or remove products as needed.</p>
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('admin.manage_products') }}" class="btn btn-success">
+                            <i class="fas fa-list"></i> View All Products ({{ total_products }})
+                        </a>
+                        <a href="{{ url_for('admin.add_product') }}" class="btn btn-outline-success">
+                            <i class="fas fa-plus"></i> Add New Product
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-info text-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-user-tie"></i> Consultant Management
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">View and manage consultant profiles, specializations, and availability status.</p>
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('admin.manage_consultants') }}" class="btn btn-info">
+                            <i class="fas fa-list"></i> View All Consultants ({{ total_consultants }})
+                        </a>
+                    </div>
+                    <p class="text-muted small mt-3">
+                        <i class="fas fa-info-circle"></i> Consultants register and manage their own profiles through the application. Use the link above to review, edit, or remove them.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Products -->
+    {% if recent_products %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-history"></i> Recent Products
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Date Added</th>
+                                    <th class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for product in recent_products %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ product.title }}</strong>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary">{{ product.category }}</span>
+                                    </td>
+                                    <td>RS {{ product.price|int }}</td>
+                                    <td>
+                                        {% if product.stock > 0 %}
+                                            <span class="badge bg-success">{{ product.stock }}</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Out of Stock</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ product.date_posted.strftime('%d %b %Y') }}</td>
+                                    <td class="text-center">
+                                        <a href="{{ url_for('admin.edit_product', product_id=product.id) }}" class="btn btn-sm btn-warning" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form method="POST" action="{{ url_for('admin.delete_product', product_id=product.id) }}" style="display:inline;" onclick="return confirm('Are you sure you want to delete this product?');">
+                                            <button type="submit" class="btn btn-sm btn-danger" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer bg-light text-center py-3">
+                    <a href="{{ url_for('admin.manage_products') }}" class="btn btn-sm btn-outline-secondary">
+                        View All Products →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Tooltips -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    });
+</script>
+{% endblock %}

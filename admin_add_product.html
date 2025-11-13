@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-5 fw-bold text-success">
+                <i class="fas fa-plus"></i> Add New Product
+            </h1>
+        </div>
+    </div>
+
+    <!-- Form -->
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data">
+                        <!-- Product Name -->
+                        <div class="mb-3">
+                            <label for="title" class="form-label fw-bold">
+                                <i class="fas fa-tag"></i> Product Name
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="title" name="title" required placeholder="Enter product name">
+                            <small class="text-muted">e.g., Fresh Tomatoes, Wheat Seeds</small>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="mb-3">
+                            <label for="category" class="form-label fw-bold">
+                                <i class="fas fa-list"></i> Category
+                            </label>
+                            <select class="form-select form-select-lg" id="category" name="category" required>
+                                <option value="">Select a category</option>
+                                {% for cat in categories %}
+                                <option value="{{ cat }}">{{ cat }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="price" class="form-label fw-bold">
+                                    <i class="fas fa-dollar-sign"></i> Price (Rs.)
+                                </label>
+                                <input type="number" class="form-control form-control-lg" id="price" name="price" step="0.01" required placeholder="0.00">
+                            </div>
+
+                            <!-- Stock -->
+                            <div class="col-md-6 mb-3">
+                                <label for="stock" class="form-label fw-bold">
+                                    <i class="fas fa-boxes"></i> Stock Quantity
+                                </label>
+                                <input type="number" class="form-control form-control-lg" id="stock" name="stock" required placeholder="0">
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label for="description" class="form-label fw-bold">
+                                <i class="fas fa-file-alt"></i> Description
+                            </label>
+                            <textarea class="form-control" id="description" name="description" rows="5" required placeholder="Enter detailed product description..."></textarea>
+                            <small class="text-muted">Include details about quality, origin, and any special features</small>
+                        </div>
+
+                        <!-- Image URL -->
+                        <div class="mb-3">
+                            <label for="image_url" class="form-label fw-bold">
+                                <i class="fas fa-image"></i> Image URL
+                            </label>
+                            <input type="url" class="form-control form-control-lg" id="image_url" name="image_url" placeholder="https://example.com/image.jpg">
+                            <small class="text-muted">Enter the URL of your product image</small>
+                        </div>
+
+                        <!-- Or Upload Image File -->
+                        <div class="mb-3">
+                            <label for="image_file" class="form-label fw-bold">
+                                <i class="fas fa-upload"></i> Upload Image (optional)
+                            </label>
+                            <input type="file" class="form-control form-control-lg" id="image_file" name="image_file" accept="image/*">
+                            <small class="text-muted">Uploading a file will override the Image URL field.</small>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="mb-3">
+                            <label for="location" class="form-label fw-bold">
+                                <i class="fas fa-map-marker-alt"></i> Location
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="location" name="location" placeholder="City, District, Province, Country">
+                            <small class="text-muted">Where is this product available from?</small>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="{{ url_for('admin.manage_products') }}" class="btn btn-lg btn-outline-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-lg btn-success">
+                                <i class="fas fa-check"></i> Add Product
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Info Box -->
+            <div class="alert alert-info mt-4">
+                <h5><i class="fas fa-lightbulb"></i> Tips for Adding Products</h5>
+                <ul class="mb-0">
+                    <li>Use clear, descriptive product names</li>
+                    <li>Include relevant details in the description</li>
+                    <li>Provide accurate pricing information</li>
+                    <li>Add product images for better visibility</li>
+                    <li>Always mention the location/region</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

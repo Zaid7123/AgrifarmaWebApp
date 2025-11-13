@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-5 fw-bold text-info">
+                <i class="fas fa-edit"></i> Edit Consultant
+            </h1>
+            <p class="text-muted">Update: {{ consultant.user.full_name }}</p>
+        </div>
+    </div>
+
+    <!-- Form -->
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card border-0 shadow-sm">
+                <!-- User Info Section -->
+                <div class="card-header bg-light py-3">
+                    <h5 class="mb-0">User Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" class="form-control form-control-lg" value="{{ consultant.user.full_name }}" disabled>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold"><i class="fas fa-at"></i> Username</label>
+                            <input type="text" class="form-control form-control-lg" value="{{ consultant.user.username }}" disabled>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" class="form-control form-control-lg" value="{{ consultant.user.email }}" disabled>
+                    </div>
+                </div>
+
+                <!-- Consultant Details Form -->
+                <div class="card-header bg-light py-3 border-top">
+                    <h5 class="mb-0">Consultant Details</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <!-- Specialization -->
+                        <div class="mb-3">
+                            <label for="specialization" class="form-label fw-bold">
+                                <i class="fas fa-briefcase"></i> Specialization
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="specialization" name="specialization" value="{{ consultant.specialization or '' }}" placeholder="e.g., Organic Farming, Soil Management, Pest Control">
+                        </div>
+
+                        <!-- Experience -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="experience_years" class="form-label fw-bold">
+                                    <i class="fas fa-hourglass"></i> Years of Experience
+                                </label>
+                                <input type="number" class="form-control form-control-lg" id="experience_years" name="experience_years" value="{{ consultant.experience_years or 0 }}" min="0" max="70">
+                            </div>
+
+                            <!-- Consultation Fee -->
+                            <div class="col-md-6 mb-3">
+                                <label for="consultation_fee" class="form-label fw-bold">
+                                    <i class="fas fa-dollar-sign"></i> Consultation Fee (Rs.)
+                                </label>
+                                <input type="number" class="form-control form-control-lg" id="consultation_fee" name="consultation_fee" step="0.01" value="{{ consultant.consultation_fee or 0 }}">
+                            </div>
+                        </div>
+
+                        <!-- Availability -->
+                        <div class="mb-3">
+                            <label for="availability" class="form-label fw-bold">
+                                <i class="fas fa-calendar"></i> Availability Status
+                            </label>
+                            <select class="form-select form-select-lg" id="availability" name="availability" required>
+                                <option value="Available" {% if consultant.availability == 'Available' %}selected{% endif %}>Available</option>
+                                <option value="Unavailable" {% if consultant.availability == 'Unavailable' %}selected{% endif %}>Unavailable</option>
+                                <option value="On Leave" {% if consultant.availability == 'On Leave' %}selected{% endif %}>On Leave</option>
+                            </select>
+                        </div>
+
+                        <!-- Bio -->
+                        <div class="mb-3">
+                            <label for="bio" class="form-label fw-bold">
+                                <i class="fas fa-file-alt"></i> Bio / Description
+                            </label>
+                            <textarea class="form-control" id="bio" name="bio" rows="5" placeholder="Write a detailed bio about your expertise, achievements, and services...">{{ consultant.bio or '' }}</textarea>
+                        </div>
+
+                        <!-- Stats (Read-only) -->
+                        <div class="alert alert-secondary">
+                            <h6 class="mb-3 fw-bold"><i class="fas fa-chart-bar"></i> Consultant Statistics</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p class="mb-0">
+                                        <strong>Rating:</strong> 
+                                        <i class="fas fa-star text-warning"></i> 
+                                        {{ "%.1f"|format(consultant.rating) or 'N/A' }} / 5.0
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-0">
+                                        <strong>Reviews:</strong> 
+                                        {{ consultant.reviews_count or 0 }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="{{ url_for('admin.manage_consultants') }}" class="btn btn-lg btn-outline-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-lg btn-info">
+                                <i class="fas fa-save"></i> Update Consultant
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="card border-danger mt-4">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Danger Zone</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-3">Remove this consultant from the system. The user account will remain but consultant status will be revoked.</p>
+                    <form method="POST" action="{{ url_for('admin.delete_consultant', consultant_id=consultant.id) }}" style="display:inline;" onclick="return confirm('Are you sure? The consultant will be removed but the user account will remain.');">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Remove Consultant
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
